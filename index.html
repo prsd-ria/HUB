@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ria Prasad – Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F5; --panel:#FFFFFF; --ink:#10242C; --muted:#5A6F78; --line:#D3DEE2;
+  --lagoon:#0E7C86; --lagoon-ink:#FFFFFF; --reef:#1B4F72; --hover:#E4EEF1;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0C171C; --panel:#13232A; --ink:#E6EFF2; --muted:#93A8B0; --line:#25393F; --lagoon:#3CB5C0; --lagoon-ink:#06191D; --reef:#7FB6DB; --hover:#1B2F37;}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--reef)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px;border-radius:6px}
+.wrap{max-width:62rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+header.top{padding:2.5rem 0 1.5rem}
+header.top h1{font:700 clamp(2rem,6vw,3.25rem)/1.05 var(--head);margin:0 0 .5rem;letter-spacing:-.02em}
+header.top p{margin:0;color:var(--muted);max-width:40rem}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:1.25rem 0 1rem}
+.tabs{display:flex;gap:.25rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.25rem}
+.tabs button{border:0;background:none;color:var(--muted);font:600 .95rem var(--body);padding:.5rem 1rem;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--lagoon);color:var(--lagoon-ink)}
+.search{flex:1 1 14rem;max-width:22rem}
+.search input{width:100%;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;margin:0 0 .75rem;font-weight:500}
+.crumbs button{border:0;background:none;color:var(--reef);font:inherit;cursor:pointer;padding:.15rem .3rem;border-radius:6px}
+.crumbs button:hover{background:var(--hover)}
+.crumbs span.sep{color:var(--muted)}
+.crumbs .here{padding:.15rem .3rem;color:var(--ink);font-weight:600}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.6rem 1fr auto auto;gap:.9rem;align-items:center;padding:.7rem 1rem;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.row:first-child{border-top:0}
+a.row:hover,button.row:hover{background:var(--hover)}
+button.row{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;cursor:pointer;color:inherit}
+.row svg{width:1.35rem;height:1.35rem;color:var(--lagoon)}
+.row .name{font-weight:500;overflow-wrap:anywhere}
+.row .sub{display:block;color:var(--muted);font-size:.82rem;font-weight:400;overflow-wrap:anywhere}
+.row .meta{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.row .dl{font-size:.85rem;font-weight:600;color:var(--reef);white-space:nowrap}
+.empty{padding:2.5rem 1.25rem;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font:700 1.1rem var(--head);margin-bottom:.35rem}
+.notice{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--lagoon);border-radius:8px;background:var(--panel);color:var(--muted);font-size:.9rem}
+.vault{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-top:1rem;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.vault b{font:700 1.05rem var(--head)}
+.vault p{margin:.1rem 0 0;color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;background:var(--lagoon);color:var(--lagoon-ink);text-decoration:none;font-weight:600;padding:.55rem 1rem;border-radius:9px}
+.proj{display:block;padding:.9rem 1rem;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.proj:first-child{border-top:0}
+.proj:hover{background:var(--hover)}
+.proj .t{font-weight:600;color:var(--reef)}
+.proj .d{color:var(--muted);font-size:.9rem;margin:.15rem 0 .35rem}
+.proj .m{color:var(--muted);font-size:.8rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+@media (max-width:34rem){.row{grid-template-columns:1.6rem 1fr auto}.row .meta.date{display:none}}
+@media (prefers-reduced-motion:no-preference){.row,.proj,.tabs button{transition:background .12s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="siteName">Workspace</h1>
+    <p id="siteTitle"></p>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-files" aria-selected="true" aria-controls="view">Files</button>
+      <button role="tab" id="tab-projects" aria-selected="false" aria-controls="view">GitHub projects</button>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Search files" aria-label="Search"></div>
+  </div>
+
+  <main id="view" role="tabpanel" aria-live="polite"></main>
+
+  <div class="vault" id="vault" hidden>
+    <div><b>Private documents</b><p>Contracts, IDs and anything sensitive live in a private repository, behind your GitHub login.</p></div>
+    <a class="btn" id="vaultLink" href="#" rel="noopener">Open private vault</a>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ===== Edit these four lines ===== */
+const CONFIG = {
+  name: "Ria Prasad",
+  title: "Digital Transformation Officer and application developer. Projects, documents and notes in one place.",
+  githubUser: "YOUR-GITHUB-USERNAME",   // used for the GitHub projects tab
+  vaultUrl: ""                          // e.g. "https://github.com/YOUR-GITHUB-USERNAME/vault" (private repo). Leave empty to hide.
+};
+/* ================================== */
+
+const $ = s => document.querySelector(s);
+const view = $("#view"), q = $("#q");
+let files = [], generated = "", repos = null, tab = "files", cwd = [];
+
+const ICON = {
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg>'
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const fmtSize = n => n < 1024 ? n + " B" : n < 1048576 ? (n/1024).toFixed(1) + " KB" : n < 1073741824 ? (n/1048576).toFixed(1) + " MB" : (n/1073741824).toFixed(2) + " GB";
+const fmtDate = d => new Date(d).toLocaleDateString(undefined, {year:"numeric", month:"short", day:"numeric"});
+
+function init(){
+  document.title = CONFIG.name + " – Workspace";
+  $("#siteName").textContent = CONFIG.name;
+  $("#siteTitle").textContent = CONFIG.title;
+  if (CONFIG.vaultUrl){ $("#vaultLink").href = CONFIG.vaultUrl; $("#vault").hidden = false; }
+  readHash();
+  fetch("manifest.json", {cache:"no-store"})
+    .then(r => { if(!r.ok) throw new Error(); return r.json(); })
+    .then(m => { files = m.files || []; generated = m.generated || ""; })
+    .catch(() => { files = null; })
+    .finally(render);
+}
+
+function readHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  cwd = h ? h.split("/").filter(Boolean) : [];
+}
+function go(path){
+  cwd = path;
+  q.value = "";
+  history.replaceState(null, "", cwd.length ? "#/" + cwd.map(encodeURIComponent).join("/") : location.pathname);
+  render();
+}
+
+function setTab(t){
+  tab = t;
+  $("#tab-files").setAttribute("aria-selected", t === "files");
+  $("#tab-projects").setAttribute("aria-selected", t === "projects");
+  q.placeholder = t === "files" ? "Search files" : "Search projects";
+  q.value = "";
+  render();
+}
+$("#tab-files").onclick = () => setTab("files");
+$("#tab-projects").onclick = () => setTab("projects");
+q.addEventListener("input", render);
+window.addEventListener("hashchange", () => { readHash(); render(); });
+
+function fileRow(f, showPath){
+  const name = f.path.split("/").pop();
+  const dir = f.path.split("/").slice(0, -1).join("/");
+  return `<a class="row" href="files/${enc(f.path)}" target="_blank" rel="noopener">
+    ${ICON.file}
+    <span class="name">${esc(name)}${showPath && dir ? `<span class="sub">${esc(dir)}</span>` : ""}</span>
+    <span class="meta date">${fmtDate(f.modified)}</span>
+    <span class="meta">${fmtSize(f.size)}</span>
+  </a>`;
+}
+
+function renderFiles(){
+  if (files === null){
+    return `<div class="list"><div class="empty"><strong>Can't load your file list yet</strong>The list is built when you push to GitHub. Push your files and wait for the "Build and deploy site" action to finish, then refresh.</div></div>`;
+  }
+  const term = q.value.trim().toLowerCase();
+  if (term){
+    const hits = files.filter(f => f.path.toLowerCase().includes(term));
+    return `<div class="list">${hits.length ? hits.map(f => fileRow(f, true)).join("") : `<div class="empty"><strong>No matches</strong>Nothing in your files matches "${esc(term)}".</div>`}</div>`;
+  }
+  const prefix = cwd.join("/");
+  const folders = new Map(), here = [];
+  for (const f of files){
+    if (prefix && !f.path.startsWith(prefix + "/")) continue;
+    const rest = prefix ? f.path.slice(prefix.length + 1) : f.path;
+    const parts = rest.split("/");
+    if (parts.length > 1){
+      const e = folders.get(parts[0]) || {count:0, modified:""};
+      e.count++; if (f.modified > e.modified) e.modified = f.modified;
+      folders.set(parts[0], e);
+    } else here.push(f);
+  }
+  const crumbs = [`<button data-go="">All files</button>`].concat(cwd.map((c, i) =>
+    i === cwd.length - 1 ? `<span class="here">${esc(c)}</span>` : `<button data-go="${esc(cwd.slice(0, i + 1).join("/"))}">${esc(c)}</button>`
+  )).join('<span class="sep">/</span>');
+  let rows = [...folders.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, e]) =>
+    `<button class="row" data-go="${esc((prefix ? prefix + "/" : "") + name)}">
+      ${ICON.folder}<span class="name">${esc(name)}</span>
+      <span class="meta date">${fmtDate(e.modified)}</span><span class="meta">${e.count} file${e.count === 1 ? "" : "s"}</span>
+    </button>`).join("");
+  rows += here.sort((a, b) => a.path.localeCompare(b.path)).map(f => fileRow(f, false)).join("");
+  if (!rows) rows = `<div class="empty"><strong>${files.length ? "This folder is empty" : "No files yet"}</strong>${files.length ? "Go back or pick another folder." : "Add folders inside the files directory of your repository and push."}</div>`;
+  return `<nav class="crumbs" aria-label="Folder path">${crumbs}</nav><div class="list">${rows}</div>
+  <p class="notice">Everything in this list is public to anyone who has the link. Keep sensitive documents in the private vault.</p>`;
+}
+
+async function renderProjects(){
+  const user = CONFIG.githubUser;
+  if (!user || user.startsWith("YOUR-")) return `<div class="list"><div class="empty"><strong>Add your GitHub username</strong>Set githubUser in index.html so your public repositories show up here.</div></div>`;
+  if (!repos){
+    try{
+      const r = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`);
+      if (!r.ok) throw new Error(r.status);
+      repos = (await r.json()).filter(x => !x.fork);
+    }catch(e){
+      return `<div class="list"><div class="empty"><strong>Couldn't reach GitHub</strong>Check the username in index.html, or try again in a minute.</div></div>`;
+    }
+  }
+  const term = q.value.trim().toLowerCase();
+  const hits = repos.filter(r => !term || (r.name + " " + (r.description || "") + " " + (r.language || "")).toLowerCase().includes(term));
+  if (!hits.length) return `<div class="list"><div class="empty"><strong>${repos.length ? "No matches" : "No public repositories yet"}</strong>${repos.length ? `Nothing matches "${esc(term)}".` : "Push a project to a public repository and it will appear here."}</div></div>`;
+  return `<div class="list">${hits.map(r => `
+    <a class="proj" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+      <div class="t">${esc(r.name)}</div>
+      <div class="d">${esc(r.description || "No description yet")}</div>
+      <div class="m">${esc(r.language || "No language detected")}, updated ${fmtDate(r.pushed_at)}</div>
+    </a>`).join("")}</div>`;
+}
+
+async function render(){
+  const t = tab;
+  const html = t === "files" ? renderFiles() : await renderProjects();
+  if (t !== tab) return;
+  view.innerHTML = html;
+  view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go ? b.dataset.go.split("/") : []));
+  $("#foot").textContent = generated ? "File list updated " + fmtDate(generated) + "." : "";
+}
+
+init();
+</script>
+</body>
+</html>
